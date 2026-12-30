@@ -4,8 +4,8 @@ Current truth only. History is in `CHANGELOG.md` and Git, open work in `PLAN.md`
 release steps in `AGENTS.md`.
 
 - **Goal:** the best-looking crew emblem that fits Rockstar's save request.
-- **Version:** 0.1.7, prepared and not yet released. Last release: v0.1.6 (2026-09-17).
-- **Next action:** release 0.1.7 (`AGENTS.md`, Release, from step 3).
+- **Version:** 0.1.7, released 2026-12-30 (CI and Pages green, zip digest checked).
+- **Next action:** none; open work is in `PLAN.md`.
 
 ## Format limits
 
