@@ -16,7 +16,7 @@ You'll get a response once the report is triaged, and credit if you want it.
 
 ## What this project does and does not do
 
-RAGE Emblem Codec processes images **locally** in the browser, Node tests, or a Tauri shell. It does not upload artwork to a third-party optimizer.
+RAGE Emblem Codec processes images **locally** in the browser or in Node. It does not upload artwork to a third-party optimizer.
 
 The generated Rockstar console snippet is meant to be pasted into the live Social Club emblem editor by the user. It reads the editor's verification token and hash from that page at send time. This repository never stores Rockstar credentials.
 

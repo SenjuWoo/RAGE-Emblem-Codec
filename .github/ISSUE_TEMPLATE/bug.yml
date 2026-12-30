@@ -31,7 +31,6 @@ body:
       options:
         - Portable web (start.bat / npm run serve)
         - GitHub Pages demo
-        - Tauri desktop
         - Node tests / benchmark
     validations:
       required: true

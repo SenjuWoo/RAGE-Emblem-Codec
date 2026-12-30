@@ -36,7 +36,7 @@ and replaces most of the rest.
 - **Scoring that sees artifacts.** Edge fidelity, transparent leakage and directional streak detection, so a scanline-melted candidate cannot win on a slightly higher scalar score.
 - **A safe export.** The generated Social Club console code measures the real request and aborts without sending if it is over budget.
 - **Local-first.** Your artwork never needs to leave your machine. No runtime dependencies for the portable web app.
-- **Tested.** 81 automated tests (codec, artifact regressions, search, preview scaling, version and UI guards, packaging). A Tauri 2 desktop scaffold is included; no prebuilt Windows `.exe` is shipped.
+- **Tested.** Automated tests cover the codec, artifact regressions, search, preview scaling, version and UI guards, and packaging.
 
 ![The RAGE Emblem Codec web app after a Fast search on the sample emblem at the 1,280,000-byte budget: original and encoded previews side by side, a winning strips-columns candidate at 256 × 256 with quality 96.65, a 993,644-byte payload (77.75 % of the budget) in 254 layers, 117 candidate attempts and the quality / payload frontier](docs/images/app-hero.png)
 
@@ -130,21 +130,8 @@ Override with `SIZE`, `BUDGET`, or `QUALITY_TARGET`.
 | Static server smoke test | `npm run smoke` |
 | Legacy vs RAGE benchmark | `npm run benchmark` |
 | Portable ZIP + `SHA256SUMS.txt` | `npm run package` |
-| Optional Tauri 2 desktop build | `npm run tauri -- build` |
 
 ![Terminal: npm run check reports check ok for v0.1.6 across 38 modules; the TAP test run shows the Rockstar code refusing an oversized request, the optimizer rejecting over-budget candidates, scanline and transparency-leak regressions passing, and 81 of 81 tests passing with 0 failures](docs/presentation/screenshot-tests.png)
-
-### Optional desktop app
-
-The source is laid out for Tauri 2. On a Windows machine with the Rust stable toolchain and the MSVC build tools:
-
-```powershell
-npm install
-npm run build
-npm run tauri -- build
-```
-
-The bundle target is NSIS only. This repository does **not** ship a prebuilt `.exe`.
 
 ## How it works
 
@@ -163,10 +150,9 @@ flowchart LR
 ```text
 src/codec/     pure encoder / search / payload math
 src/worker.js  off-thread optimizer
-src/main.js    browser / Tauri UI
+src/main.js    browser UI
 tests/         deterministic Node tests
 tools/         static server, builder, benchmark, release zip, screenshot capture
-src-tauri/     optional Tauri 2 shell (NSIS)
 ```
 
 - **The payload size is computed, not guessed.** The estimator equals the real serialized request body, and the console code re-measures it before sending.
@@ -186,7 +172,6 @@ Verified in this tree:
 Not claimed:
 
 - an authenticated live Rockstar save from this environment
-- a compiled Windows Tauri installer from this environment
 - Butteraugli / LPIPS / AI saliency / vector tracing / CUDA
 
 Deeper notes: [review improvements](docs/review-improvements.md) · [project handoff](docs/project-handoff.md) · [benchmark results](docs/benchmark-results.md).

@@ -22,12 +22,8 @@
     "serve": "node tools/serve.mjs",
     "check": "node tools/check.mjs",
     "build": "node tools/build-static.mjs",
-    "tauri": "tauri",
     "benchmark": "node tools/benchmark.mjs",
     "package": "node tools/package-release.mjs",
     "smoke": "node tools/serve-smoke.mjs"
-  },
-  "devDependencies": {
-    "@tauri-apps/cli": "2.13.0"
   }
 }

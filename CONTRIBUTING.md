@@ -5,8 +5,6 @@
 - Node.js 20 or newer
 - npm 10 or newer
 
-Rust is only required if you are building the optional Tauri 2 desktop shell.
-
 ## Setup
 
 ```powershell

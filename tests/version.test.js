@@ -10,20 +10,11 @@ import { VERSION } from '../src/version.js';
 import { generateConsoleCode } from '../src/codec/console-code.js';
 
 const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const tauri = JSON.parse(fs.readFileSync(new URL('../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
-const cargo = fs.readFileSync(new URL('../src-tauri/Cargo.toml', import.meta.url), 'utf8');
 const css = fs.readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 
 test('version surfaces stay in lockstep', () => {
   assert.equal(pkg.version, VERSION);
-  assert.equal(tauri.version, VERSION);
-  assert.match(cargo, new RegExp(`^version = "${VERSION}"`, 'm'));
   assert.match(generateConsoleCode({ svg: '<svg/>', layersJson: '[]' }), new RegExp(`RAGE Emblem Codec v${VERSION}`));
-});
-
-test('desktop CSP permits the same-origin sample image fetch', () => {
-  const connect = tauri.app.security.csp.split(';').map(s => s.trim()).find(s => s.startsWith('connect-src '));
-  assert.ok(connect.split(/\s+/).includes("'self'"));
 });
 
 test('empty-state hidden rule beats display:grid', () => {
