@@ -181,18 +181,19 @@ tools/         command-line encoder, static server, builder, benchmark, release 
 
 Verified in this tree:
 
-- 81 automated tests, on Linux (Node 20 and 22) and Windows (Node 22) in CI
+- the automated tests, on Linux (Node 20 and 22) and Windows (Node 22) in CI
 - static frontend build and server smoke test
 - 1,280,000-byte and 120,000-byte benchmarks
 - runtime request-size guard tests
 - independent SVG geometry checks from the original geometry audit
+- the same winner, frontier and SVG from the command line and the web app on the sample emblem
 
 Not claimed:
 
 - an authenticated live Rockstar save from this environment
 - Butteraugli / LPIPS / AI saliency / vector tracing / CUDA
 
-Deeper notes: [review improvements](docs/review-improvements.md) · [project handoff](docs/project-handoff.md) · [benchmark results](docs/benchmark-results.md).
+More: [benchmark results](docs/benchmark-results.md) · [guide for coding agents and maintainers](AGENTS.md).
 
 ## Credits
 

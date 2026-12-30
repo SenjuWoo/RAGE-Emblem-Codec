@@ -16,7 +16,7 @@
 - Permit same-origin sample loading in the desktop scaffold CSP. Native installer remains unverified.
 - Include nested app files in non-Windows ZIP builds; isolate packaging tests and preserve older releases.
 - Validate extracted ZIP contents; run server smoke on Windows and Linux.
-- 81 automated tests. See `docs/review-improvements.md` for review scope and limits.
+- 81 automated tests.
 
 ## 0.1.5 — 2026-09-14
 

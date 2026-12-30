@@ -9,3 +9,8 @@
 *.woff binary
 *.woff2 binary
 *.svg text
+
+# Maintainer records stay out of the source archives GitHub attaches to a release.
+/STATE.md export-ignore
+/PLAN.md export-ignore
+/QUALITY.md export-ignore

@@ -3,6 +3,10 @@ description: Something in the codec, UI, or export path is wrong
 title: "[bug] "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, do not open an issue; use the private advisory link in SECURITY.md.
   - type: textarea
     id: what
     attributes:

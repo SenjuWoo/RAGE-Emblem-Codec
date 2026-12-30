@@ -12,6 +12,8 @@ import { generateConsoleCode } from '../src/codec/console-code.js';
 const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const css = fs.readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 
+const records = ['STATE.md', 'PLAN.md', 'QUALITY.md'];
+
 test('version surfaces stay in lockstep', () => {
   assert.equal(pkg.version, VERSION);
   assert.match(generateConsoleCode({ svg: '<svg/>', layersJson: '[]' }), new RegExp(`RAGE Emblem Codec v${VERSION}`));
@@ -63,4 +65,14 @@ test('portable ZIP contains the app and preserves previous releases', t => {
   for (const rel of ['index.html', 'start.bat', 'src/main.js', 'src/worker.js', 'src/codec/search.js', 'src/codec/gradient.js', 'assets/sample-crew-emblem.png', 'tools/serve.mjs', 'tools/encode.mjs', 'tools/png.mjs']) {
     assert.deepEqual(fs.readFileSync(path.join(extracted, rel)), fs.readFileSync(path.join(root, rel)), rel);
   }
+  for (const rel of [...records, 'AGENTS.md', 'CLAUDE.md']) {
+    assert.ok(!fs.existsSync(path.join(extracted, rel)), `${rel} must not ship`);
+  }
+});
+
+test('maintainer records stay out of the source archives', t => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  if (!fs.existsSync(path.join(root, '.git'))) return t.skip('not a Git checkout');
+  const run = spawnSync('git', ['check-attr', 'export-ignore', '--', ...records], { cwd: root, encoding: 'utf8' });
+  assert.deepEqual(run.stdout.trim().split(/\r?\n/), records.map(rel => `${rel}: export-ignore: set`));
 });
