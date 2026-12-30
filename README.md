@@ -170,7 +170,7 @@ src/codec/     pure encoder / search / payload math
 src/worker.js  off-thread optimizer
 src/main.js    browser UI
 tests/         deterministic Node tests
-tools/         command-line encoder, static server, builder, benchmark, release zip, screenshot capture
+tools/         static server, builder, benchmark, release zip, screenshot capture
 ```
 
 - **The payload size is computed, not guessed.** The estimator equals the real serialized request body, and the console code re-measures it before sending.

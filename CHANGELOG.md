@@ -1,8 +1,26 @@
 # Changelog
 
-## Unreleased (documentation only)
+## 0.1.7 — 2026-12-30
 
-- README rebuilt around a cover image, real app captures, real benchmark and test terminal shots, a commands table and a how-it-works diagram. No code or shipped behaviour changed.
+### Added
+
+- `tools/encode.mjs` (`npm run encode`) encodes a PNG without a browser: the web app's search and defaults, an 8-bit RGB or RGBA PNG in, the SVG, console code and report out. `--budget`, `--preset`, `--out`, `--help`, and `--json` for scripts, errors included. It also ships in the portable ZIP.
+- `AGENTS.md` for coding agents and maintainers: how to use the encoder, the checks and the release steps.
+
+### Removed
+
+- The Tauri desktop scaffold. Its documented build could not succeed, because the icons it needs were never in the repository. The web app and the portable ZIP cover Windows, and the project now has no npm dependencies.
+- The finished v0.1 design, plan, review and handoff documents. What still holds is in `STATE.md`; the rest stays in Git.
+- The second bug-report form.
+
+### Changed
+
+- The copyright holder in `LICENSE` and the package author are SenjuWoo.
+- The app's report download and the command share one report builder. The report's fields did not change.
+
+### Documentation
+
+- README rebuilt around a cover image, real app captures, real benchmark and test terminal shots, a commands table and a how-it-works diagram.
 - App screenshots in `docs/images/` refreshed from a real `tools/capture-hero.mjs` run against v0.1.6.
 - The security-advisory link in the issue chooser now points at the current repository owner.
 

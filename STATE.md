@@ -35,7 +35,7 @@ release steps in `AGENTS.md`.
   clean ones as a class.
 - Smoothing the source to 512 px on import destroyed pixel art. The source keeps its size up to
   2048 px.
-- The Tauri desktop shell was never buildable (no icons, no lockfile) and was removed in 0.1.7. The
+- The Tauri desktop shell had no icons and no lockfile, so it was never built. 0.1.7 removed it. The
   commit "Remove the Tauri desktop scaffold" says how to bring it back.
 
 ## Unverified
