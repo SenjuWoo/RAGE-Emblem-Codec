@@ -4,7 +4,7 @@ How good the current version is, scored only from what was run or seen. Re-asses
 change that touches a scored area.
 
 Version: 0.1.7
-Commit: b9c4287b3783
+Commit: 8c100834d761
 Date: 2026-12-30
 Assessor: claude-opus-5-6 made the 0.1.7 changes; an independent verifier pass found four small encoder and doc gaps, fixed before release
 Verdict: usable-with-gaps
