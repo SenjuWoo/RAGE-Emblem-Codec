@@ -13,7 +13,7 @@
     "type": "git",
     "url": "git+https://github.com/SenjuWoo/RAGE-Emblem-Codec.git"
   },
-  "author": "ShugokiFable",
+  "author": "SenjuWoo",
   "engines": {
     "node": ">=20"
   },
