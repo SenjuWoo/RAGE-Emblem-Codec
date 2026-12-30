@@ -4,7 +4,7 @@ How good the current version is, scored only from what was run or seen. Re-asses
 change that touches a scored area.
 
 Version: 0.1.7 (prepared, not released)
-Commit: 8541bf7
+Commit: b9c4287b3783
 Date: 2026-12-30
 Assessor: claude-opus-5-6, the agent that made the 0.1.7 changes; no independent review
 Verdict: usable-with-gaps
