@@ -1,6 +1,7 @@
 import { generateConsoleCode } from './codec/console-code.js';
 import { fitWithinMaxSide } from './codec/source-utils.js';
 import { withPreviewViewBox } from './codec/preview-svg.js';
+import { buildReport } from './codec/report.js';
 import { resizeFitImage } from './codec/resample.js';
 import { VERSION } from './version.js';
 
@@ -290,12 +291,7 @@ els.copyBtn.onclick=async()=>{
 els.svgBtn.onclick=()=>best&&download('rage-emblem.svg',best.result.svg,'image/svg+xml');
 els.reportBtn.onclick=()=>{
   if(!best||!lastSearch)return;
-  const report={
-    generatedAt:new Date().toISOString(), version:VERSION, budget:lastSearch.budget, reserve:lastSearch.reserve, effectiveBudget:lastSearch.effectiveBudget,
-    winner:{id:best.id,encoder:best.encoder,resolution:best.resolution,bits:best.bits,variant:best.variant,quality:best.quality,baseQuality:best.baseQuality,mse:best.mse,effectiveMse:best.effectiveMse,artifactPenalty:best.artifactPenalty,transparentLeakage:best.transparentLeakage,directionalArtifact:best.directionalArtifact,payloadBytes:best.payloadBytes,base64DataBytes:best.base64DataBytes,layers:best.layers,settings:best.settings,payload:best.result.payload},
-    frontier:lastSearch.frontier
-  };
-  download('rage-emblem-report.json',JSON.stringify(report,null,2),'application/json');
+  download('rage-emblem-report.json',JSON.stringify(buildReport(lastSearch),null,2),'application/json');
 };
 
 resetResult();

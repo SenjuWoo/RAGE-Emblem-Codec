@@ -19,6 +19,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "encode": "node tools/encode.mjs",
     "serve": "node tools/serve.mjs",
     "check": "node tools/check.mjs",
     "build": "node tools/build-static.mjs",

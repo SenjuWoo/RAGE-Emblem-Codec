@@ -29,6 +29,7 @@ body:
     attributes:
       label: Runtime
       options:
+        - Command line (tools/encode.mjs)
         - Portable web (start.bat / npm run serve)
         - GitHub Pages demo
         - Node tests / benchmark

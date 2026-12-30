@@ -84,6 +84,23 @@ Keyboard: `Ctrl+O` import · `Ctrl+Enter` search · `Esc` cancel.
 3. Paste the snippet into the browser console.
 4. The snippet reads the live editor token and hash, measures the real JSON body, and **aborts without sending** if it is over budget.
 
+### Encode without a browser
+
+```powershell
+node tools/encode.mjs emblem.png --preset fast --out out
+```
+
+This runs the web app's search with its default settings and writes `emblem.svg`,
+`emblem.console.js` (paste it as above) and `emblem.report.json` to `out`. Options:
+`--budget <bytes>`, `--preset fast|deep`, `--out <folder>`, `--json` and `--help`.
+The input must be an 8-bit RGB or RGBA PNG without interlacing; use the web app for
+anything else. Embedded color profiles are ignored, with a warning.
+
+For scripts and agents, `--json` prints one object on stdout and keeps stderr empty.
+A failure is `{"ok": false, "error": {"code", "message", "hint"}}`. Exit codes: `0` ok,
+`1` unexpected or write error, `2` bad arguments, `3` input missing or not a supported
+PNG, `5` nothing fits the budget.
+
 ### Preview vs console / in-game
 
 Original is the 512×512 letterboxed reference the codec scores against. Encoded is the same 512×512 SVG the console snippet uploads; the card only *displays* it (a viewBox is added in the page, not in the Rockstar payload).
@@ -124,6 +141,7 @@ Override with `SIZE`, `BUDGET`, or `QUALITY_TARGET`.
 | Need | Command |
 | --- | --- |
 | Local web app on `127.0.0.1:4173` | `npm run serve` (or `start.bat`) |
+| Encode a PNG without a browser | `npm run encode -- emblem.png` |
 | Codec, artifact and UI tests | `npm test` |
 | Version lock + syntax check | `npm run check` |
 | Static frontend into `dist/` | `npm run build` |
@@ -152,7 +170,7 @@ src/codec/     pure encoder / search / payload math
 src/worker.js  off-thread optimizer
 src/main.js    browser UI
 tests/         deterministic Node tests
-tools/         static server, builder, benchmark, release zip, screenshot capture
+tools/         command-line encoder, static server, builder, benchmark, release zip, screenshot capture
 ```
 
 - **The payload size is computed, not guessed.** The estimator equals the real serialized request body, and the console code re-measures it before sending.

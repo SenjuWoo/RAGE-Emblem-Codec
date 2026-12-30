@@ -27,6 +27,8 @@ const files = [
   'assets',
   'tools/serve.mjs',
   'tools/build-static.mjs',
+  'tools/encode.mjs',
+  'tools/png.mjs',
   'docs/benchmark-results.md',
   'docs/images/sample-crew-emblem.png'
 ];

@@ -22,6 +22,7 @@ Open `http://127.0.0.1:4173`. Do not open `index.html` as a `file://` page; the 
 | --- | --- |
 | `npm test` | Codec + version/UI regression tests |
 | `npm run check` | Version sync + `node --check` on source |
+| `npm run encode -- in.png` | Encode a PNG from the command line |
 | `npm run build` | Copy the static frontend to `dist/` |
 | `npm run benchmark` | Compare the optimizer with a legacy-style baseline |
 | `npm run package` | Build the portable ZIP and `SHA256SUMS.txt` |

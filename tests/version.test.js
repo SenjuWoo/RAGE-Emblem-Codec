@@ -60,7 +60,7 @@ test('portable ZIP contains the app and preserves previous releases', t => {
     ? spawnSync(path.join(process.env.SystemRoot, 'System32', 'tar.exe'), ['-xf', zipPath, '-C', extracted], { encoding: 'utf8' })
     : spawnSync('unzip', ['-q', zipPath, '-d', extracted], { encoding: 'utf8' });
   assert.equal(unpack.status, 0, unpack.error?.message || unpack.stderr);
-  for (const rel of ['index.html', 'start.bat', 'src/main.js', 'src/worker.js', 'src/codec/search.js', 'src/codec/gradient.js', 'assets/sample-crew-emblem.png', 'tools/serve.mjs']) {
+  for (const rel of ['index.html', 'start.bat', 'src/main.js', 'src/worker.js', 'src/codec/search.js', 'src/codec/gradient.js', 'assets/sample-crew-emblem.png', 'tools/serve.mjs', 'tools/encode.mjs', 'tools/png.mjs']) {
     assert.deepEqual(fs.readFileSync(path.join(extracted, rel)), fs.readFileSync(path.join(root, rel)), rel);
   }
 });
