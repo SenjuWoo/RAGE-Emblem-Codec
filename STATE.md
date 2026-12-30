@@ -41,6 +41,7 @@ release steps in `AGENTS.md`.
 ## Unverified
 
 - A save with a logged-in Rockstar account, and whether the editor's format is still the one above.
-- Command-line and web results match exactly on the sample emblem. Images over 2048 px are reduced by
-  different code in the two, and color profiles are converted only by the browser, so results can
-  differ there.
+- Command-line and web results match exactly on the opaque sample emblem. They can
+  differ slightly on images over 2048 px (different resize code), on color profiles
+  or gamma values (only the browser converts them) and on semi-transparent pixels
+  (the browser canvas rounds them by one level).

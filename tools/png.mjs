@@ -71,6 +71,20 @@ function unfilter(raw, height, stride, bpp) {
   return out;
 }
 
+/** The orientation tag of an eXIf chunk (a TIFF block), 1 when it has none. */
+function orientation(tiff) {
+  if (tiff.length < 10) return 1;
+  const le = tiff[0] === 0x49;
+  const u16 = (at) => (le ? tiff.readUInt16LE(at) : tiff.readUInt16BE(at));
+  const u32 = (at) => (le ? tiff.readUInt32LE(at) : tiff.readUInt32BE(at));
+  const ifd = u32(4);
+  if (ifd + 2 > tiff.length) return 1;
+  for (let at = ifd + 2, n = u16(ifd); n > 0 && at + 12 <= tiff.length; n -= 1, at += 12) {
+    if (u16(at) === 0x0112) return u16(at + 8);
+  }
+  return 1;
+}
+
 /** Decode an 8-bit RGB or RGBA PNG to `{ width, height, data, warnings }`; data is RGBA. */
 export function decodePng(file) {
   if (!file.subarray(0, 8).equals(SIGNATURE)) throw new PngError('NOT_PNG', 'The file is not a PNG image.');
@@ -79,6 +93,8 @@ export function decodePng(file) {
   let ended = false;
   const idat = [];
   const warnings = [];
+  let srgb = false;
+  let gamma = 0;
   for (let at = 8; !ended;) {
     if (at + 12 > file.length) throw corrupt('the file is cut short');
     const end = at + 12 + file.readUInt32BE(at);
@@ -91,8 +107,15 @@ export function decodePng(file) {
     else if (type === 'IDAT') idat.push(data);
     else if (type === 'tRNS' && header.channels === 3 && data.length === 6) transparent = [data[1], data[3], data[5]];
     else if (type === 'iCCP') warnings.push('The embedded color profile was ignored: pixels are read as sRGB, which the web app may convert differently.');
+    else if (type === 'sRGB') srgb = true;
+    else if (type === 'gAMA' && data.length === 4) gamma = data.readUInt32BE(0);
+    else if (type === 'eXIf' && orientation(data) > 1) warnings.push('The EXIF rotation was ignored: rotate the image first, or the emblem comes out turned.');
     else if (type === 'IEND') ended = true;
     at = end;
+  }
+
+  if (!srgb && gamma && Math.abs(gamma - 45455) > 500) {
+    warnings.push('The gamma value was ignored: pixels are read as sRGB, which the web app may convert differently.');
   }
 
   const { width, height, channels } = header;

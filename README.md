@@ -94,7 +94,7 @@ This runs the web app's search with its default settings and writes `emblem.svg`
 `emblem.console.js` (paste it as above) and `emblem.report.json` to `out`. Options:
 `--budget <bytes>`, `--preset fast|deep`, `--out <folder>`, `--json` and `--help`.
 The input must be an 8-bit RGB or RGBA PNG without interlacing; use the web app for
-anything else. Embedded color profiles are ignored, with a warning.
+anything else. Color profiles, gamma values and EXIF rotation are ignored, with a warning.
 
 For scripts and agents, `--json` prints one object on stdout and keeps stderr empty.
 A failure is `{"ok": false, "error": {"code", "message", "hint"}}`. Exit codes: `0` ok,
@@ -193,7 +193,7 @@ Not claimed:
 - an authenticated live Rockstar save from this environment
 - Butteraugli / LPIPS / AI saliency / vector tracing / CUDA
 
-More: [benchmark results](docs/benchmark-results.md) · [guide for coding agents and maintainers](AGENTS.md).
+More: [benchmark results](docs/benchmark-results.md) · [guide for coding agents and maintainers](https://github.com/SenjuWoo/RAGE-Emblem-Codec/blob/main/AGENTS.md).
 
 ## Credits
 
